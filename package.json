@@ -1,0 +1,24 @@
+{
+  "name": "spec-agent",
+  "productName": "Spec Agent",
+  "version": "1.0.0",
+  "description": "Four agent PRD writer with a critic loop and source tracing. Runs offline on a local model through Ollama.",
+  "main": "main.js",
+  "author": "Harshit Shroff",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.harshitshroff.specagent",
+    "productName": "Spec Agent",
+    "files": ["main.js", "preload.js", "agents.js", "exporter.js", "renderer/**/*", "build/icon.png"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Spec Agent" }
+  }
+}

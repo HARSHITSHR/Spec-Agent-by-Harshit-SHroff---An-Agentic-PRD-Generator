@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'">
+<title>Spec Agent</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6M8 12h6M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="18" r="4.5" fill="var(--accent)"/><path d="M16.2 18l1.3 1.3 2.4-2.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Spec Agent<span class="by">by Harshit Shroff</span>
+  </div>
+  <button class="model-btn" id="modelBtn" aria-haspopup="dialog" aria-expanded="false"><span class="dot" id="mdot"></span><span id="mlabel">Checking model</span></button>
+</header>
+
+<div class="pop" id="modelPop" role="dialog" aria-label="Local model" hidden>
+  <p class="pop-title">Local model</p>
+  <p class="muted small" id="mstatus">Checking Ollama</p>
+  <label class="field-label" for="msel">Model</label>
+  <select id="msel"></select>
+  <p class="muted small">Bigger models write better PRDs but take longer.</p>
+  <div class="row"><button class="btn quiet" id="mrefresh">Check again</button><button class="btn" id="mclose">Done</button></div>
+</div>
+
+<main id="app" class="wrap"></main>
+<script src="app.js"></script>
+</body>
+</html>
